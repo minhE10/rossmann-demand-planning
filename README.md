@@ -1,5 +1,9 @@
 # Rossmann • Forecast and supply demo V3
 
+[Deploy to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FminhE10%2Frossmann-demand-planning) · [Render deployment guide for private repositories](https://render.com/docs/deploy-to-render)
+
+Grant the Render GitHub App access to this private repository. Review the dashboard and API services in the blueprint before deployment. The deployment link opens the setup flow. It is not a running application.
+
 The demo replays five historical Friday origins, 19 June through 17 July 2015, for the original 30 stores. It contains the trained CatBoost model, frozen features and evaluation outputs. Inventory and category numbers are simulated. Derived tables contain observed Sales. Use the contents of ROSSMANN_DEMO_V3.zip in the private deployment repository. This bundle excludes the source data archive, training environment and credentials.
 
 The sidebar also includes a Monte Carlo explorer and a retrospective model comparison. The explorer uses a separate March–April 2015 experiment. The API exposes the same 24 policies at /scenarios?category=fresh&probability=0.15&fee=25. Choices are fresh or shelf, 0, 0.15 or 0.35 for probability, and 0, 25 or 100 points per order. Selection is based on the previous 28-day window. The API returns results for the following 28 days.
