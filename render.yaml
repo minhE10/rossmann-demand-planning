@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: rossmann-supply-dashboard
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: SERVICE
+        value: dashboard
+  - type: web
+    name: rossmann-supply-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /options
+    envVars:
+      - key: SERVICE
+        value: api
