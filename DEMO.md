@@ -1,6 +1,16 @@
-# Rossmann • Forecast and supply demo V4
+# Rossmann • Group 24 forecast and supply demo
 
-The [submission branch](https://github.com/minhE10/rossmann-demand-planning/tree/submission) contains the training and evaluation source, notebooks, dictionary and report. This main branch serves the Docker deployment.
+This branch serves the Streamlit dashboard and FastAPI on Render. The [submission branch](https://github.com/minhE10/rossmann-demand-planning/tree/submission) contains the training code, eight notebooks, the data dictionary and the reports.
+
+**Group 24** · [Course archive](https://github.com/minhE10/rossmann-demand-planning/blob/submission/Teams/24.zip) · [22-page report](https://github.com/minhE10/rossmann-demand-planning/blob/submission/Teams/Detailed_Report.pdf) · [9-slide presentation](https://github.com/minhE10/rossmann-demand-planning/blob/submission/Teams/Presentation.pptx)
+
+To reproduce the pilot, extract 24.zip, enter the Source folder and run the commands below. The included 30-store panel supports both refitting CatBoost and replaying the frozen model. The benchmark covers 1,260 forecasts, 899 monitoring rows and eight inventory scenarios.
+
+```powershell
+python -m pip install -r requirements-replay.txt
+python rerun.py --refit
+python rerun.py
+```
 
 V4 adds a network overview with ABC–XYZ segmentation, 14 daily allocations per category, Q90 category orders, cost sensitivity, ROI scenarios and rolling monitoring. Try the [fresh category at store 69](https://rossmann-supply-api.onrender.com/planning?store=69&origin=2015-06-19&category=fresh) or [all stores](https://rossmann-supply-api.onrender.com/planning?origin=2015-06-19&category=shelf). Revenue is allocated by scenario shares. There are no observed SKU quantities. The historical simulation does not submit orders or automatically retrain a live model.
 
@@ -23,7 +33,7 @@ The sidebar also includes a Monte Carlo explorer and a retrospective model compa
 
 ## Run locally
 
-From the extracted directory install dependencies once with `python -m pip install -r requirements-demo.txt`. In the original development workspace the extra packages were installed under .runtime/boost. To use that installation set `$env:PYTHONPATH=(Resolve-Path .runtime/boost).Path` in each PowerShell terminal instead.
+From the root of this branch or the extracted demo directory, install dependencies with `python -m pip install -r requirements-demo.txt`.
 
 Start the dashboard in the first terminal.
 

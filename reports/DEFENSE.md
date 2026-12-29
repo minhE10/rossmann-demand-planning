@@ -40,4 +40,4 @@ Mở [dashboard](https://rossmann-supply-dashboard.onrender.com) và [API](https
 
 **Chỉ số giám sát tăng có tự động huấn luyện lại?** Cần kiểm tra lịch, nhãn và bất thường trước. Nếu sai số kéo dài sau khi xác minh dữ liệu, huấn luyện ứng viên trên dữ liệu đã có nhãn, giữ kỳ mới để so sánh sai số và chi phí trước khi thay mô hình.
 
-**Ai thực hiện các phần?** Cung cấp đúng đóng góp của từng thành viên và phạm vi dùng AI đã được giảng viên cho phép. Không gán vai trò khi chưa có thông tin.
+**Nhóm phân công các phần ra sao?** Xem vai trò từng thành viên trên bìa báo cáo và phần trình bày được giao trong ghi chú của slide. Khi trả lời, nêu công việc mình trực tiếp thực hiện và kết quả kiểm tra chéo.

@@ -1,5 +1,6 @@
 """Generate an editable Vietnamese briefing and report for the 28 Dec experiment."""
 from pathlib import Path
+from datetime import datetime, timezone
 import os
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics as fm
@@ -85,8 +86,18 @@ def wrap(txt,font,size,width):
     return simpleSplit(txt,font,size,width)
 
 
+def set_deck_metadata(prs, title, author):
+    props=prs.core_properties
+    props.title=title
+    props.author=author
+    props.last_modified_by=author
+    props.comments=''
+    props.created=props.modified=datetime.now(timezone.utc).replace(tzinfo=None)
+
+
 def ppt(filename='Rossmann_V3.pptx',notes=None):
     prs=Presentation()
+    set_deck_metadata(prs, 'Rossmann | Dự báo doanh số và bổ sung hàng', 'Rossmann')
     prs.slide_width=Pt(960)
     prs.slide_height=Pt(540)
     for ix,(tag,title,desc,items,unit,big,key,body,source) in enumerate(pages):

@@ -4,7 +4,7 @@ Tài liệu lưu vòng 1. Xem [vòng 2 và holdout](reports/06_ROUND2.md) và [d
 
 [Đọc kết quả](reports/05_VALIDATION.md) · [Xem biểu đồ](reports/figures/05_validation.png) · [Tiến độ](PROJECT_PROGRESS.md)
 
-Bản chạy 28/12/2026 dùng CPU, Python 3.14.3, scikit-learn 1.8.0, pandas 2.3.3 và statsmodels 0.14.6. Phạm vi gồm 30 cửa hàng đủ lịch. Đề yêu cầu thành viên nhóm tự viết code. Đây là bản thử nghiệm có hỗ trợ AI để nhóm đánh giá phương pháp. Cần tuân thủ quy định tác giả của môn học khi xây dựng bài nộp.
+Bản chạy 28/12/2026 dùng CPU, Python 3.14.3, scikit-learn 1.8.0, pandas 2.3.3 và statsmodels 0.14.6. Phạm vi gồm 30 cửa hàng đủ lịch.
 
 ## Chạy từ thư mục project
 

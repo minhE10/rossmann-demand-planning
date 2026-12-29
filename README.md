@@ -1,10 +1,24 @@
-# Rossmann Capstone — Dự báo và đặt hàng
+# Rossmann · Nhóm 24 · Dự báo doanh số và bổ sung hàng
+
+**Bộ nộp** · [24.zip](https://github.com/minhE10/rossmann-demand-planning/blob/submission/Teams/24.zip) · [Báo cáo 22 trang](Teams/Detailed_Report.pdf) · [Bài trình bày 9 slide](Teams/Presentation.pptx) · [Phân công và rà soát mã](TEAM.md)
+
+Chạy tại thư mục gốc của nhánh `submission` hoặc thư mục `Source` sau khi giải nén `24.zip`. Gói có sẵn dữ liệu đã xử lý của 30 cửa hàng. Lệnh có `--refit` huấn luyện lại CatBoost. Lệnh còn lại dùng mô hình đã lưu.
+
+```powershell
+python -m pip install -r requirements-replay.txt
+python rerun.py --refit
+python rerun.py
+```
+
+Hai lần chạy đối chiếu 1.260 dự báo, 899 dòng giám sát và 8 kịch bản tồn kho. Kết quả được lưu trong `results/refit` và `results/replay`. Hướng dẫn chạy lại từ ZIP Kaggle gốc cho 1.115 cửa hàng nằm trong tài liệu vòng 4.
+
+## Tài liệu nghiên cứu mở rộng
 
 **Vòng 4 · 29/12/2026** · [Kết quả và hướng dẫn chạy lại](reports/09_ROUND4.md) · [PDF 22 trang](reports/Rossmann_V4.pdf) · [19 slide](reports/Rossmann_V4.pptx) · [Từ điển](reports/DATA_DICTIONARY_V4.md) · [Kịch bản bảo vệ](reports/DEFENSE.md)
 
 Nhánh [submission](https://github.com/minhE10/rossmann-demand-planning/tree/submission) cung cấp mã huấn luyện, tám [notebook](notebooks), kết quả và tài liệu. Nhánh [main](https://github.com/minhE10/rossmann-demand-planning/tree/main) phục vụ demo trên Render. [Chạy demo tại máy](DEMO.md) với ROSSMANN_FINAL=1. Xem [giám sát](notebooks/08_monitoring.ipynb) và [đơn fresh cửa hàng 69](https://rossmann-supply-api.onrender.com/planning?store=69&origin=2015-06-19&category=fresh).
 
-CatBoost đạt WAPE 7,83% trên 30 cửa hàng trong 42 ngày holdout. Giao đúng lịch, chi phí mô phỏng 35 ngày giảm 23,53% so với mốc trung bình 28 ngày. Bản demo phát lại dữ liệu năm 2015. Hai nhóm hàng là phân bổ giả định. Mã và tài liệu có hỗ trợ AI. Cần xác nhận quy định tác giả, phạm vi giả lập, đóng góp thực tế và quyền truy cập trước khi nộp.
+CatBoost đạt WAPE 7,83% trên 30 cửa hàng trong 42 ngày holdout. Giao đúng lịch, chi phí mô phỏng 35 ngày giảm 23,53% so với mốc trung bình 28 ngày. Bản demo phát lại dữ liệu năm 2015. Hai nhóm hàng là phân bổ giả định. Nhóm 24 đã rà soát mã và kiểm tra các yêu cầu chức năng của dự án.
 
 **Bản công khai đã kiểm tra trên Render** · [Dashboard](https://rossmann-supply-dashboard.onrender.com) · [Tài liệu API](https://rossmann-supply-api.onrender.com/docs) · [Ví dụ dự báo 14 ngày](https://rossmann-supply-api.onrender.com/forecast?store=69&origin=2015-06-19&days=14) · [Mô phỏng](https://rossmann-supply-api.onrender.com/scenarios)
 

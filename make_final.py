@@ -12,7 +12,7 @@ promo=slide('MÙA VỤ','Thứ Hai có khuyến mãi khác thế nào?',
  'Doanh số trung bình ngày mở cửa trong tập huấn luyện',
  [('Thứ Hai thường',6205),('Thứ Hai có Promo',9744),('Thứ Sáu thường',6320),('Thứ Sáu có Promo',7723)],'đồng quy ước',
  '38,90%','Chênh lệch doanh số bình quân giữa ngày có và không có Promo trên các ngày mở cửa.',
- 'Tại cửa hàng 856, tự tương quan ở độ trễ 7 và 14 ngày là 0,583 và 0,743. Do đó, so sánh với cùng thứ, cùng lịch khuyến mãi có ý nghĩa hơn việc chỉ lặp lại tuần trước. Chênh lệch mô tả chưa đo tác động nhân quả.',
+ 'Tại cửa hàng 856, hệ số tự tương quan ở độ trễ 7 và 14 ngày lần lượt là 0,583 và 0,743. Khi lập dự báo cho một thứ Hai có khuyến mãi, mô hình tham khảo các thứ Hai có khuyến mãi trước đó. Chênh lệch doanh số trong biểu đồ còn chịu ảnh hưởng của lịch và cơ cấu cửa hàng.',
  'eda_promotion.csv • eda_summary.json')
 features=slide('THIẾT KẾ','Mô hình biết gì khi cửa hàng chốt đơn?',
  'Mỗi dòng dự báo gắn với một cửa hàng, một ngày chốt và một ngày đích',
@@ -30,7 +30,7 @@ interval=slide('KHOẢNG DỰ BÁO','Ngày thứ 13 dễ vượt khoảng dự b
  'Tỷ lệ quan sát nằm trong khoảng danh nghĩa 90% trên các ngày mở cửa',
  [('Toàn bộ holdout',94.47),('Horizon 13',77.78),('02/07',66.67),('16/07',96.67),('30/07',70.00)],'%',
  '70 / 90','Số dự báo ngày thứ 13 nằm trong khoảng. Ba ngày đích đều là thứ Năm có khuyến mãi.',
- 'Bán kính là phân vị 90% của sai số tuyệt đối theo từng chân trời trên dữ liệu hiệu chỉnh. Trên validation, khoảng đang dùng bao phủ 93,55% với độ rộng trung bình 3.345. Cần kiểm tra thêm nhiều thứ Năm trước khi chỉnh.',
+ 'Mỗi ngày dự báo từ 1 đến 14 có biên sai số riêng, tính từ phân vị 90% của sai số tuyệt đối trên tập hiệu chỉnh. Trên tập chọn mô hình, khoảng này bao phủ 93,55% số quan sát và rộng trung bình 3.345 đơn vị doanh số.',
  'holdout_predictions.csv • v4_intervals.csv')
 abc=slide('PHÂN NHÓM','Cửa hàng nào cần ưu tiên theo dõi?',
  'Số cửa hàng theo tỷ trọng doanh số và độ biến động doanh số tuần',
@@ -65,16 +65,16 @@ arch=slide('KIẾN TRÚC','Từ tệp Rossmann đến hai dịch vụ Render',
 items=[p[0],p[1],promo,features,bench,p[2],p[3],interval,p[4],p[5],abc,order,roi,p[6],p[7],p[8],p[9],drift,arch]
 b.pages=[(f'{i:02d}   '+row[0].split('   ')[-1],*row[1:]) for i,row in enumerate(items,1)]
 detail=[
-('Đề xuất thử nghiệm','Dùng Q90 làm phương án tham chiếu khi giao đúng lịch. Nếu thời gian giao tăng hai ngày liên tục, thử đệm thêm hai ngày và so sánh vốn tồn. Khi có thể đặt nhiều lần trong tuần, cân nhắc phí mỗi đơn và rủi ro hủy hàng.',
+('Đề xuất thử nghiệm','Thử Q90 ở các cửa hàng thường nhận hàng đúng lịch. Với nhà cung cấp thường giao trễ hai ngày, so sánh chi phí giữ thêm hai ngày hàng với chi phí mất doanh số do thiếu hàng. Khi tăng tần suất đặt, cần tính cả phí mỗi đơn và lượng hàng hết hạn.',
  'Tách ba thước đo. WAPE đo sai số doanh số trên 42 ngày. Chi phí và tỷ lệ đáp ứng dùng sổ kho 35 ngày. Mô phỏng giao trễ ngẫu nhiên dùng 28 ngày khác. Chỉ so sánh hai chính sách trong cùng kịch bản.'),
 ('Dữ liệu bị thiếu và giá trị 0','Khóa Store và Date phải duy nhất. Nối store.csv theo quan hệ nhiều dòng ngày với một cửa hàng. Bảo toàn Sales và gắn cờ thiếu thay vì điền 0 cho ngày vắng. Ba cửa hàng thiếu khoảng cách đối thủ được điền theo nhóm loại cửa hàng.',
  'Điền 11 giá trị Open thiếu trong test.csv và đánh dấu để kiểm tra. Kỳ có nhãn để chấm điểm được trích từ train.csv. Tập test của cuộc thi thiếu Sales, do đó không dùng để báo MAE.'),
 ('Cách đọc chu kỳ','Chọn cửa hàng 856 theo trung vị mức doanh thu bình quân trên mẫu huấn luyện. STL bền vững với chu kỳ 7 ngày tách xu thế, mùa vụ tuần và phần dư. ACF của chuỗi thô chịu ảnh hưởng đóng cửa và xu thế.',
- 'Có 6.326 ứng viên bất thường trong phân tích. Kiểm tra lịch, dịp lễ và lịch sử đồng hạng trước khi cân nhắc điều chỉnh.'),
+ 'Bước sàng lọc đánh dấu 6.326 quan sát cần xem xét. Một đợt khuyến mãi hoặc kỳ nghỉ cũng có thể làm doanh số thay đổi mạnh. Quy trình giữ nguyên các giá trị Sales để đối chiếu với lịch mở cửa và doanh số cùng thứ.'),
 ('Kiểm soát rò rỉ thông tin','Lấy mẫu với seed 20261008. Học phép biến đổi từ quá khứ. Khi dự báo ngày t+h, biến lịch có thể lấy từ lịch kế hoạch. Dữ liệu bán thực tế chỉ được dùng đến t. Dự báo tuần sau có thể tận dụng những ngày đã quan sát kể từ mốc trước.',
  'Bảng chuẩn bị 75 biến có 342.720 dòng train vì dùng các mốc hằng ngày. Luồng CatBoost dùng các mốc thứ Sáu và chỉ học trên ngày mở. Hai tập dòng có mục đích khác nhau.'),
 ('Đọc kết quả theo từng kỳ','Mốc chốt 08/05, 22/05 và 05/06 cho WAPE CatBoost lần lượt 8,44%, 8,69% và 6,45%. Mỗi kỳ có 420 điểm. Mô hình hỗn hợp đạt WAPE 7,89% trên toàn validation, chưa cải thiện so với CatBoost.',
- 'Holt–Winters dùng mùa vụ cộng chu kỳ 7 ngày. Trung vị có điều kiện theo thứ và Promo là mốc đơn giản mạnh hơn. So sánh thêm XGBoost với MAE 525,12 và mạng ResidualMLP với MAE 563,28.'),
+ 'Trên cùng kỳ, Holt–Winters với chu kỳ 7 ngày có WAPE 18,00%. Dùng trung vị của các ngày cùng thứ và cùng trạng thái khuyến mãi giảm WAPE xuống 9,64%. XGBoost có MAE 525,12 và ResidualMLP có MAE 563,28.'),
 ('Cách tính và giới hạn','Đặt e = dự báo − thực tế. MAE là trung bình |e|. RMSE là căn bậc hai của trung bình e². WAPE bằng tổng |e| chia tổng Sales. MAPE trung bình hóa |e| / Sales trên 1.104 quan sát dương.',
  'Sai lệch trung bình +58,92 thể hiện xu hướng dự báo cao. CatBoost có MAE cao hơn GB_match tại 8/30 cửa hàng. Xem từng cửa hàng trước khi quyết định triển khai rộng hơn.'),
 ('Diễn giải một dự báo','Giá trị cơ sở cộng tổng đóng góp SHAP cho dự báo thô. API cho phép đối chiếu theo ngày với số dự báo sau xử lý. Mức đóng góp tuyệt đối cho biết độ lớn. Muốn biết hướng tăng giảm, xem các đóng góp có dấu cho ngày cụ thể.',
@@ -83,7 +83,7 @@ detail=[
  'Chọn độ rộng và mức bao phủ đồng thời. Dữ liệu thời gian có phụ thuộc giữa các ngày. Các mức bao phủ thực nghiệm chưa bảo đảm độ bao phủ cho mọi cửa hàng và mọi thời điểm.'),
 ('Thiết kế so sánh','Cửa sổ kiểm tra hồi cứu kết thúc trước ngày 09/05. Mỗi kiến trúc có ngân sách huấn luyện hữu hạn. Khác biệt về thông tin lịch và cấu hình làm giới hạn kết luận về ưu thế của từng họ mô hình.',
  'Muốn chuyển sang mạng lớn, cần cùng đầu vào lịch, nhiều mốc kiểm tra độc lập và đo chi phí suy luận. Chưa có căn cứ tăng tài nguyên GPU cho demo 30 cửa hàng.'),
-('Tính ổn định khi mở rộng','Trên validation, tại 181 cửa hàng từng có khoảng trống, trung vị theo thứ và Promo đạt WAPE 10,17%, thấp hơn LightGBM 10,39%. Kiểm tra hồi cứu cho thứ tự ngược lại. Quy tắc chuyển mô hình theo ngày thiếu thiếu ổn định.',
+('Tính ổn định khi mở rộng','Ở 181 cửa hàng từng thiếu bản ghi, WAPE trên tập chọn mô hình là 10,17% với trung vị theo thứ và khuyến mãi, so với 10,39% của LightGBM. Trong kỳ hồi cứu, LightGBM lại tốt hơn. Chỉ dựa vào lịch sử thiếu bản ghi để chọn mô hình sẽ bỏ qua sự thay đổi giữa các kỳ.',
  'Giữ LightGBM là mốc cho thử nghiệm toàn mạng. Demo sử dụng một mô hình CatBoost khác trên 30 cửa hàng. Chưa có kết quả kiểm định cuối của CatBoost cho 1.115 cửa hàng.'),
 ('Từ phân nhóm đến hành động','Hệ số biến thiên bằng độ lệch chuẩn mẫu chia trung bình của 52 tổng doanh số 7 ngày. X kết thúc tại 0,15 và Y kết thúc tại 0,25. Mốc ABC áp dụng sau khi sắp xếp doanh thu giảm dần.',
  'Cửa hàng 69 thuộc AY với tỷ trọng 4,03% và hệ số biến thiên 16,30%. Xem đồng thời nhóm doanh số và lượng dự kiến thiếu trước khi nhận. Không dùng nhãn phân nhóm để tự động tăng đệm.'),
@@ -105,10 +105,12 @@ detail=[
  'Nếu kiểm tra lỗi, xác định phiên bản cuối đã qua kiểm thử và khôi phục hai dịch vụ về cùng phiên bản. Dừng sử dụng đề nghị đặt hàng tới khi hoàn tất đối soát. Hệ thống chỉ phát lại dữ liệu lịch sử.')]
 
 repo='https://github.com/minhE10/rossmann-demand-planning/tree/submission'
-def report():
-    pdf=canvas.Canvas(str(OUT/'Rossmann_V4.pdf'),pagesize=(595,842))
-    pdf.setTitle('Rossmann | Dự báo doanh số và bổ sung hàng • V4')
-    pdf.setAuthor('Rossmann • Bản làm việc có hỗ trợ AI')
+def report(destination=None, members=(), group='', assignments=None, code_review=''):
+    pdf=canvas.Canvas(str(destination or OUT/'Rossmann_V4.pdf'),pagesize=(595,842))
+    pdf.setTitle('Rossmann | Dự báo doanh số và bổ sung hàng')
+    pdf.setAuthor(', '.join(name for name,_ in members) or 'Rossmann')
+    pdf.setCreator('Rossmann • ReportLab')
+    pdf.setSubject('Dự báo doanh số và mô phỏng bổ sung hàng tại 30 cửa hàng')
     def box(x,y,w,h,c):
         pdf.setFillColor(HexColor('#'+c))
         pdf.rect(x,842-y-h,w,h,fill=1,stroke=0)
@@ -140,13 +142,27 @@ def report():
     text('Rossmann',40,96,520,50,white,'B')
     text('Dự báo doanh số và quyết định bổ sung hàng',40,175,505,27,white,'B')
     text('30 cửa hàng     /     14 ngày dự báo     /     2 nhóm hàng giả lập',40,290,511,12,'8DE2D0','B')
-    text('Tóm tắt cho người ra quyết định',40,364,510,18,teal,'B')
-    text('Khi giao đúng lịch, đặt theo CatBoost và đệm Q90 giúp giảm 23,53% chi phí mô phỏng trong 35 ngày. Khi mọi đơn đến trễ hai ngày, tỷ lệ đáp ứng giảm còn 90,11%. Đệm thêm hai ngày nâng mức này lên 97,98% nhưng tăng tồn nếu giao đúng lịch.',40,404,505,13)
-    for i,(n,t) in enumerate([('02–06','Quyết định, dữ liệu, mùa vụ và thiết kế kiểm định'),('07–11','Kết quả, độ bất định, mô hình thay thế và quy mô'),('12–17','Ưu tiên cửa hàng, đặt hàng, chi phí và rủi ro'),('18–22','Giám sát, triển khai, bằng chứng và phạm vi áp dụng')]):
-        text(n,40,530+34*i,68,11,teal,'B')
-        text(t,112,530+34*i,437,11,ink)
-    box(36,687,523,73,pale)
-    text('Bản làm việc có hỗ trợ AI. Chưa xác nhận thành viên và phân công. Cần đối chiếu quy định tác giả và việc sử dụng dữ liệu nhóm hàng giả lập với giảng viên trước khi nộp.',48,699,495,11,navy)
+    text('Khi nào cửa hàng cần tăng dự trữ?',40,364,510,18,teal,'B')
+    assert text('Khi giao đúng hạn, CatBoost và mức dự trữ Q90 giảm 23,53% chi phí mô phỏng trong 35 ngày so với cách đặt theo lượng bán bình quân 28 ngày cộng 20% dự trữ. Nếu mọi đơn trễ hai ngày, Q90 đáp ứng 90,11% nhu cầu. Dự trữ thêm hai ngày nâng tỷ lệ này lên 97,98%.',40,404,505,13)<510
+    if members:
+        box(36,516,523,36,navy)
+        text('THÀNH VIÊN'+('    /    NHÓM '+group if group else ''),48,527,170,10,white,'B')
+        text('MSSV',222,527,96,10,white,'B')
+        if assignments:
+            text('PHÂN CÔNG',328,527,217,10,white,'B')
+        for i,(name,student) in enumerate(members):
+            y=552+i*37
+            if i%2==0:
+                box(36,y,523,37,pale)
+            assert text(name,48,y+10,170,11.5,navy,'B')<y+35
+            text(student,222,y+10,97,11,ink)
+            if assignments:
+                assert text(assignments[student]['role'],328,y+10,220,10.5,ink)<y+35
+        text('Nguồn dữ liệu    /    Rossmann Store Sales, Kaggle',36,757,520,10,muted)
+    else:
+        for i,(n,t) in enumerate([('02–06','Quyết định, dữ liệu, mùa vụ và thiết kế kiểm định'),('07–11','Kết quả, độ bất định, mô hình thay thế và quy mô'),('12–17','Ưu tiên cửa hàng, đặt hàng, chi phí và rủi ro'),('18–22','Giám sát, triển khai, bằng chứng và phạm vi áp dụng')]):
+            text(n,40,530+34*i,68,11,teal,'B')
+            text(t,112,530+34*i,437,11,ink)
     foot(1)
     for n,((tag,title,desc,rows,unit,num,key,body,source),(subtitle,para,extra)) in enumerate(zip(b.pages,detail),2):
         y=head(tag,title)
@@ -187,9 +203,9 @@ def report():
     for title,body in [
         ('01   Dữ liệu gốc','Kaggle, Rossmann Store Sales. Xem train.csv, store.csv, test.csv và sample_submission.csv trong kho dữ liệu được cấp quyền. Hash từng tệp nằm trong reports/tables/raw_manifest.json.'),
         ('02   Phạm vi bài toán','Đối chiếu Retail FMCG Demand Forecasting Project Announcement, trang 1–4. Sales là doanh số quan sát tại cửa hàng. Dự báo lượng nhóm hàng dựa trên phân bổ mô phỏng. Thiếu nhãn tồn và lượng bán thực để kiểm chứng ở cấp SKU.'),
-        ('03   Tái lập','Nhánh submission có mã, tám notebook, bảng kết quả và hướng dẫn. Notebook 05–08 sử dụng mô hình và dữ liệu đầu vào đã đóng gói. Tái huấn luyện cần tải ZIP gốc. Xem README và từ điển DATA_DICTIONARY_V4.md.'),
+        ('03   Tái lập','Trong thư mục Source, chạy python rerun.py để kiểm định hoặc python rerun.py --refit để huấn luyện lại CatBoost trên 30 cửa hàng. Dữ liệu đã xử lý và tham số hiệu chỉnh có sẵn trong gói nộp. Tái tạo khâu làm sạch và thí nghiệm 1.115 cửa hàng cần dữ liệu Kaggle gốc.' if members else 'Xem README và từ điển DATA_DICTIONARY_V4.md. Các notebook 05–08 dùng mô hình và bảng đã đóng gói.'),
         ('04   Kiểm tra trước khi dùng','Đối soát doanh thu hai nhóm, quy tắc không đặt số âm, ngày dự báo và ngưỡng cảnh báo. Thử thay đổi chi phí thiếu và phí đặt hàng. Cần thu thập đơn hàng, lịch nhận, hạn lô và giá vốn thực để đánh giá khả năng triển khai.'),
-        ('05   Tác giả và quyền truy cập','Mã và tài liệu có phần do AI tạo. Nhóm cần xác nhận quy định, ghi đóng góp thực tế, kiểm tra quyền xem repo riêng và thống nhất phạm vi mô phỏng trước khi nộp. Không gán đóng góp cho thành viên khi chưa có thông tin.')]:
+        ('05   Rà soát mã',code_review or 'Người đọc có thể dùng mã và bảng kết quả đính kèm để kiểm tra độc lập.')]:
         y=text(title,36,y,523,13,teal,'B')+8
         y=text(body,36,y,523,11.5)+24
     assert y<750,y

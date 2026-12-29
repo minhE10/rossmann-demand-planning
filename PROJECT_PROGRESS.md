@@ -34,7 +34,7 @@ Nguồn: PDF đề bài (Retail FMCG Demand Forecasting Project Announcement), 4
 | 5. Model Development | Đã kiểm định | CatBoost MAE 523,74, WAPE 7,83%, khoảng 90% bao phủ 94,47% ngày mở trên holdout | Dùng dữ liệu mới nếu tiếp tục tinh chỉnh |
 | 6. Deployment | Đã xác minh công khai | Render, 6 trang, API gồm /planning, CI dựng Docker và kiểm tra hai dịch vụ | Kiểm tra lại trước khi thuyết trình |
 | 7. Monitoring | Replay holdout | Notebook 08, PSI, cảnh báo 83, 869, 1088 và thử huấn luyện lại | Xác minh trên luồng dữ liệu mới nếu có |
-| 8. Final Report & Presentation | Bản kỹ thuật V4 | PDF 22 trang, PPTX 19 slide có ghi chú, hướng dẫn bảo vệ | Chốt thông tin nhóm, quy định AI, nhóm hàng và quyền xem |
+| 8. Final Report & Presentation | Gói nộp nhóm 24 | PDF 22 trang, PPTX 9 slide có ghi chú, mã chạy lại và bảng phân công | Kiểm tra quyền truy cập repo nếu cần xem lịch sử phát triển |
 
 ## 3. Dữ liệu đã có và kết quả kiểm tra sơ bộ
 

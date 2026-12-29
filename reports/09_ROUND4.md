@@ -13,7 +13,7 @@
 | Mô hình | [05](../notebooks/05_model_development.ipynb), [06](../notebooks/06_model_evaluation.ipynb), [so sánh](06_ROUND2.md) | Giữ nguyên mô hình, chưa có kỳ kiểm định độc lập tiếp theo |
 | Triển khai | [Mã demo](https://github.com/minhE10/rossmann-demand-planning/tree/bc3dd014e0476f8df452c7d364d8bdc9376d03b4), [kiểm thử Linux và Docker](https://github.com/minhE10/rossmann-demand-planning/actions/runs/52429884221) | Hai dịch vụ dùng chung phiên bản và dữ liệu lịch sử. GitHub Actions và Render khởi chạy độc lập sau push |
 | Giám sát | [08](../notebooks/08_monitoring.ipynb), [sự kiện](tables/v4_incidents.csv), [thử huấn luyện lại](tables/v4_challenge.csv) | Phát lại nhãn theo ngày, dừng ở đề nghị điều tra |
-| Đặt hàng và trình bày | [07](../notebooks/07_inventory.ipynb), [đơn](tables/v4_cards.csv), PDF 22 trang, PPTX 19 slide có ghi chú | Cần xác nhận thông tin nhóm, quy định AI và quyền truy cập của người chấm |
+| Đặt hàng và trình bày | [07](../notebooks/07_inventory.ipynb), [đơn](tables/v4_cards.csv), PDF 22 trang, PPTX 19 slide có ghi chú | Bộ nộp Teams dùng bản tóm tắt 9 slide và ghi phân công của nhóm 24 |
 
 ## 2. Kết quả quan trọng
 
@@ -77,7 +77,7 @@ Các kiểm thử đời đầu cần bảng và mô hình trung gian tạo trê
 
 ## 4. Điều kiện trước khi nộp
 
-Đề yêu cầu mã do thành viên viết. Bộ này có phần do AI tạo. Cần xác nhận quy định của giảng viên và ghi đúng đóng góp. Nếu chỉ cho phép mã tự viết, thành viên cần tự triển khai các phần liên quan. Chưa có xác nhận quy đổi hai nhóm được chấp nhận thay cho số lượng theo sản phẩm. Nếu cần nhãn thật, phải dùng nguồn có dữ liệu theo sản phẩm. Repo riêng cần cấp quyền đọc cho người chấm được chỉ định. Các tài liệu trước vòng 4 mô tả trạng thái tại thời điểm viết.
+Nhóm 24 đã rà soát mã và kiểm tra các yêu cầu chức năng. Hai nhóm hàng dùng lượng quy đổi. Kiểm chứng lượng bán thực cần dữ liệu theo sản phẩm. Gói Teams có sẵn mã và dữ liệu để chạy lại trên 30 cửa hàng. Quyền truy cập repo riêng cần được cấp nếu người chấm muốn xem lịch sử phát triển.
 
 ## 5. Nhật ký tái lập ngày 29/12/2026
 

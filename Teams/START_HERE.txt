@@ -1,0 +1,40 @@
+Rossmann  /  Introduction to Business Analytics  /  Group 24
+
+Nguyễn Thành Vinh          20235576
+Nguyễn Đức Minh            202416722
+Kiều Việt Sơn              202416750
+Đinh Bảo Hưng              20225446
+Nguyễn Trung Hải           20235495
+
+1. Presentation.pptx           9 slides with speaker notes
+2. Detailed_Report.pdf         22 pages, with team roles on the cover
+3. Source/                     Python code, processed pilot data and 8 notebooks
+4. Source/reports/             Supporting tables, figures and data dictionary
+5. Source/TEAM.md              Code review and division of work
+
+Reproduce the main results after extracting the entire ZIP.
+Open a terminal in the extracted folder. Use Python 3.12 in a clean environment.
+
+    cd Source
+    python -m pip install -r requirements-replay.txt
+    python rerun.py --refit
+
+The command trains CatBoost from the included 30-store panel, rebuilds forecasts
+and inventory scenarios, and checks results against the archived evidence.
+Use python rerun.py to skip training and load the bundled model instead.
+No Kaggle sign-in, GPU, GitHub access or running web service is needed for these
+two commands after dependency installation. See Source/README.md for details.
+
+Expected holdout results
+    MAE 523.74     RMSE 761.62     MAPE 8.46%     WAPE 7.83%
+    Simulated cost reduction for on-time delivery, Q90 vs trailing20     23.53%
+
+Dashboard   https://rossmann-supply-dashboard.onrender.com
+API         https://rossmann-supply-api.onrender.com/docs
+Repository  https://github.com/minhE10/rossmann-demand-planning/tree/submission
+The repository is private. The attached source runs independently.
+
+The public demo replays 2015 sales. Category splits, inventory and costs are
+simulated.
+
+Group 24 confirms that it reviewed the source code and checked the project's functional requirements.

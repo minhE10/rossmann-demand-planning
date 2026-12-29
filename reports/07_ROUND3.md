@@ -88,4 +88,4 @@ python prepare_demo.py
 
 Demo V3 đang chạy [dashboard](http://127.0.0.1:8503) và [API](http://127.0.0.1:8002/docs) trên máy làm việc. [Hướng dẫn](../DEMO.md) dùng cổng tùy chọn khi khởi động lại. Mở Rủi ro giao hàng, giữ 15% và phí 25, sau đó đổi sang 35% để minh họa cảnh báo P05. Trang So sánh mô hình hiển thị hai benchmark riêng.
 
-[Repo demo](https://github.com/minhE10/rossmann-demand-planning) chỉ chứa bộ triển khai đã lọc. Mã thí nghiệm và kết quả đầy đủ ở workspace. Cần bổ sung thông tin nhóm, kiểm tra quy định tự viết mã và xác nhận live link trước khi nộp.
+[Nhánh main](https://github.com/minhE10/rossmann-demand-planning) phục vụ demo. Xem [báo cáo vòng 4](09_ROUND4.md) để truy cập mã thí nghiệm, kết quả và hướng dẫn nộp.

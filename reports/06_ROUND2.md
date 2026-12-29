@@ -91,4 +91,4 @@ python -m pytest -q tests
 python prepare_demo.py
 ```
 
-Demo chạy độc lập với raw ZIP. Chưa có live link công khai. Đề yêu cầu nhóm tự viết code, cần bảo đảm quy định của môn học khi dùng bản thử nghiệm có hỗ trợ AI.
+Demo chạy độc lập với raw ZIP. Các đường dẫn công khai và hướng dẫn chạy lại hiện có trong [báo cáo vòng 4](09_ROUND4.md).

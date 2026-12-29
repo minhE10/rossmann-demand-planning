@@ -1,0 +1,66 @@
+{
+  "group": "24",
+  "review": {
+    "vi": "Nhóm 24 xác nhận đã rà soát mã và kiểm tra các yêu cầu chức năng của dự án.",
+    "en": "Group 24 confirms that it reviewed the source code and checked the project's functional requirements."
+  },
+  "members": [
+    ["Nguyễn Thành Vinh", "20235576"],
+    ["Nguyễn Đức Minh", "202416722"],
+    ["Kiều Việt Sơn", "202416750"],
+    ["Đinh Bảo Hưng", "20225446"],
+    ["Nguyễn Trung Hải", "20235495"]
+  ],
+  "assignments": {
+    "20235576": {
+      "role": "Chất lượng và làm sạch dữ liệu",
+      "slides": [1, 2],
+      "pages": "3, 22",
+      "notebooks": "02, 03",
+      "files": ["src/data_quality.py", "src/data_cleaning.py", "src/synthetic.py"],
+      "task": "Kiểm tra khóa Store–Date, đối chiếu các dòng thiếu lịch và ghi lại quy tắc xử lý từng cột thiếu. Rà lại nguồn dữ liệu và định nghĩa các trường mô phỏng.",
+      "output": "Bảng đối chiếu trước và sau làm sạch cùng từ điển dữ liệu. Giải thích vì sao 33.121 cặp cửa hàng–ngày vắng bản ghi khác với 54 ngày mở cửa có doanh số bằng 0.",
+      "check": "Giải nén bộ nộp trong thư mục mới, chạy lại dự báo và thử truy cập hai liên kết demo của Hải."
+    },
+    "202416722": {
+      "role": "Phân tích dữ liệu và tạo đặc trưng",
+      "slides": [3],
+      "pages": "4–5, 8, 21",
+      "notebooks": "01, 04",
+      "files": ["src/eda.py", "src/data_transformation.py"],
+      "task": "Phân tích xu hướng, mùa vụ tuần và khuyến mãi. Kiểm tra từng biến lịch sử theo ngày chốt dự báo và giải thích cách chọn 19 biến đầu vào.",
+      "output": "Biểu đồ STL và ACF của cửa hàng 856, bảng so sánh ngày có và không có Promo và ví dụ tính một biến trễ. Phân biệt bộ 75 biến chuẩn bị với 19 biến CatBoost sử dụng.",
+      "check": "Đối chiếu số dòng, khóa và tổng Sales trước và sau bước làm sạch của Vinh."
+    },
+    "202416750": {
+      "role": "Huấn luyện và đánh giá mô hình",
+      "slides": [4],
+      "pages": "6–7, 9–11",
+      "notebooks": "05, 06",
+      "files": ["src/forecast.py", "src/round2.py", "src/holdout.py", "rerun.py"],
+      "task": "So sánh Holt–Winters và các mô hình học máy trên cùng kỳ. Huấn luyện lại CatBoost, tính các chỉ số kiểm định và đánh giá khoảng dự báo theo từng ngày.",
+      "output": "Bảng so sánh trên tập chọn mô hình, bảng điểm trên 1.260 dự báo cuối và phân tích mức bao phủ 70/90 ở ngày thứ 13. Giải thích vì sao MAPE chỉ dùng 1.104 mẫu.",
+      "check": "Kiểm tra các biến của Minh bằng cách thay doanh số sau ngày chốt và xác nhận đầu vào ở ngày chốt không đổi."
+    },
+    "20225446": {
+      "role": "Kế hoạch đặt hàng và chi phí",
+      "slides": [5, 6, 7],
+      "pages": "2, 12–17",
+      "notebooks": "07",
+      "files": ["src/inventory.py", "src/categories.py", "src/r3_supply.py"],
+      "task": "Phân nhóm cửa hàng, tính đơn theo nhóm hàng và đối chiếu cân bằng tồn kho. So sánh Q90, Q95 và phương án dự trữ thêm hai ngày khi giao trễ.",
+      "output": "Phép tính đơn 526,34 đơn vị tại cửa hàng 69, bảng chi phí giao đúng hạn và giao trễ, cùng cách tính ngưỡng phạt 3,125. Tách kết quả mô phỏng khỏi doanh số thực.",
+      "check": "Tính lại WAPE từ bảng dự báo của Sơn, kiểm tra ba kỳ chấm không trùng ngày và so sánh kết quả với 7,83%."
+    },
+    "20235495": {
+      "role": "Triển khai và giám sát",
+      "slides": [8, 9],
+      "pages": "18–20",
+      "notebooks": "08",
+      "files": ["src/final_api.py", "dashboard.py", "src/planning.py", "render.yaml"],
+      "task": "Kiểm tra FastAPI, Streamlit và bản cài cục bộ. Đối chiếu cảnh báo sai số, thay đổi phân phối dữ liệu và điều kiện xem xét huấn luyện lại.",
+      "output": "Biên bản kiểm tra API và sáu trang, ví dụ cảnh báo cửa hàng 1088 từ 22–26/07 và kịch bản trình diễn khi mạng gián đoạn. Giải thích vì sao mô hình mới chưa được thay vào demo.",
+      "check": "So đơn hàng Hưng tính với API và dashboard ở cùng cửa hàng, ngày chốt và nhóm hàng. Kiểm tra đơn về 0 khi nhập tồn đủ lớn."
+    }
+  }
+}
