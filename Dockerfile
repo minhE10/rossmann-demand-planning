@@ -5,6 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm 
 COPY requirements-demo.txt .
 RUN python -m pip install --no-cache-dir -r requirements-demo.txt
 COPY dashboard.py .
+COPY reports/tables/v4_*.csv ./reports/tables/
 COPY reports/tables/r3_supply.csv reports/tables/r3_routing.csv reports/tables/r3_neural.csv ./reports/tables/
 COPY src/*.py ./src/
 COPY data/processed/catboost.cbm data/processed/holdout_inputs.parquet ./data/processed/

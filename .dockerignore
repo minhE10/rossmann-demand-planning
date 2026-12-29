@@ -11,6 +11,7 @@ src/**
 !src/service.py
 !src/final_api.py
 !src/scenarios.py
+!src/planning.py
 !data/
 data/**
 !data/processed/
@@ -28,3 +29,4 @@ reports/tables/**
 !reports/tables/r3_supply.csv
 !reports/tables/r3_routing.csv
 !reports/tables/r3_neural.csv
+!reports/tables/v4_*.csv

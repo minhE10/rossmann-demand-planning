@@ -18,9 +18,12 @@ teal, navy, orange = '#00857a', '#34557c', '#d97027'
 st.sidebar.title('Rossmann')
 if final and (TABLES/'r3_supply.csv').exists():
     from src.scenarios import display, comparison
-    page = st.sidebar.radio('Phân tích', ['Đơn đặt theo cửa hàng','Rủi ro giao hàng','So sánh mô hình'])
+    from src.planning import network_ui, economics_ui, monitoring_ui, read
+    pages={'Rủi ro giao hàng':display,'So sánh mô hình':comparison,'Điều hành và nhóm hàng':network_ui,
+           'Hòa vốn và ROI':economics_ui,'Giám sát và cảnh báo':monitoring_ui}
+    page = st.sidebar.radio('Phân tích', ['Đơn đặt theo cửa hàng',*pages])
     if page != 'Đơn đặt theo cửa hàng':
-        (display if page=='Rủi ro giao hàng' else comparison)()
+        pages[page]()
         st.stop()
 st.sidebar.caption('DỰ BÁO VÀ BỔ SUNG HÀNG')
 store = st.sidebar.selectbox('Cửa hàng', cfg['stores'])
@@ -59,7 +62,13 @@ with tab1:
     actual = actual[actual.Store.eq(store)][['TargetDate','Sales']].rename(columns={'TargetDate':'date'})
     daily = daily.merge(actual, on='date', validate='one_to_one')
     axis = alt.X('date:T', title=None, axis=alt.Axis(format='%d/%m'))
-    base = alt.Chart(daily).encode(x=axis)
+    plot=daily
+    if final:
+        history=read('history')
+        history=history[(history.Store==store)&(history.Date<=origin)].tail(28).rename(columns={'Date':'date'})
+        history['date']=pd.to_datetime(history.date)
+        plot=pd.concat([history[['date','Sales']],daily],ignore_index=True)
+    base = alt.Chart(plot).encode(x=axis)
     band = base.mark_area(color=teal, opacity=.13).encode(y=alt.Y('lower:Q', title='Doanh số'), y2='upper:Q')
     lines = base.transform_fold(['Sales','sales'],as_=['series','value']).transform_calculate(
         label="datum.series === 'Sales' ? 'Thực tế' : 'Dự báo'").mark_line(point=True).encode(
@@ -68,6 +77,8 @@ with tab1:
             tooltip=[alt.Tooltip('date:T', format='%d/%m'), 'label:N', alt.Tooltip('value:Q',format=',.0f')])
     st.altair_chart((band+lines).properties(height=310), width='stretch')
     st.caption('Vùng màu là khoảng dự báo mục tiêu 90%. Kịch bản nhu cầu chỉ thay đổi lượng hàng quy đổi. trailing20 dùng trung bình 28 ngày trước.')
+    if final:
+        st.caption('Đường thực tế gồm 28 ngày trước kỳ dự báo và 14 ngày đối chiếu. Mở “Điều hành và nhóm hàng” để xem đơn riêng cho từng hạn dùng.')
     with st.expander('Chi tiết từng ngày'):
         st.dataframe(daily.rename(columns={'Sales':'Thực tế','sales':'Dự báo','date':'Ngày',
                      'lower':'Cận dưới','upper':'Cận trên','scenario_units':'Lượng quy đổi'}), hide_index=True)

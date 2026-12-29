@@ -42,7 +42,22 @@ def service():
     return FinalReplay()
 
 
-app = FastAPI(title='Rossmann • Forecast and supply simulation',version='3.0')
+app = FastAPI(title='Rossmann • Forecast and supply simulation',version='4.0')
+
+
+@app.get('/planning')
+def planning(origin:str,category:str,store:int|None=None,stock:float|None=Query(None,ge=0,le=1e9),
+             pending:float|None=Query(None,ge=0,le=1e9)):
+    """Simulated fresh or shelf orders. Omit store for a 30-store snapshot."""
+    from .planning import category_plan,overview
+    try:
+        if store is None:
+            if stock is not None or pending is not None:
+                raise ValueError('Inventory overrides require one store.')
+            return overview(origin,category)
+        return category_plan(origin,category,store,stock,pending)
+    except ValueError as e:
+        raise HTTPException(422,str(e)) from e
 
 
 @app.get('/scenarios')

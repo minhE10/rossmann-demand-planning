@@ -11,3 +11,4 @@ streamlit>=1.52,<2
 altair>=5,<7
 fastapi>=0.115,<1
 uvicorn>=0.30,<1
+websockets>=14,<17
