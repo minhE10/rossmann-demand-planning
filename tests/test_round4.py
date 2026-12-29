@@ -1,4 +1,5 @@
 """Portable V4 release checks. No raw Kaggle files are required."""
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from fastapi.testclient import TestClient
@@ -49,7 +50,8 @@ def test_investigation():
 
 def test_new_pages(monkeypatch):
     monkeypatch.setenv('ROSSMANN_FINAL','1')
-    page=AppTest.from_file('dashboard.py',default_timeout=90).run()
+    script = Path(__file__).resolve().parents[1] / 'dashboard.py'
+    page=AppTest.from_file(str(script),default_timeout=90).run()
     for view in ['Điều hành và nhóm hàng','Hòa vốn và ROI','Giám sát và cảnh báo']:
         page.sidebar.radio[0].set_value(view).run()
         assert not page.exception and len(page.metric)>=4
