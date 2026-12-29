@@ -1,0 +1,7 @@
+﻿item,before,after,decision
+train rows,1017209,1017209,Retain closed days and outliers
+train missing Sales,0,0,Do not impute labels
+store missing CompetitionDistance,3,0,Median by StoreType with missing indicator
+test missing Open,11,0,Training Store–weekday–holiday mode with provenance
+train open with zero Sales,54,54,Retain and flag for review
+prototype rows,28260,28260,Reindex calendar; do not invent labels for missing dates

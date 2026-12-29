@@ -1,0 +1,13 @@
+{
+  "model": "CatBoost",
+  "policy": "q90",
+  "fit_end": "2015-05-08",
+  "evaluation": "2015-06-20/2015-07-31",
+  "inventory_days": 35,
+  "hashes": {
+    "round2_selection.json": "7fdc0d8483b81399987825ede9615730fa5056d2cfc1e3778c650e08b062d4e7",
+    "round2_models.joblib": "89c2eeffc50a4862ad54b37b7a12710243834098fa6bbdf745a89469d177c16f",
+    "validation_model.joblib": "21938148f2f6b83757130ebd2947aafb9a11329f4f5d284dbb13d561cd127cfb",
+    "validation_plan.json": "e3841436970b5b994fe2482331981695979cd7784ce19bde47c28157cd9ee244"
+  }
+}

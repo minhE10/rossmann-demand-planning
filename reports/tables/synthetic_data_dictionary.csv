@@ -1,0 +1,23 @@
+﻿column,dtype,unit,valid_range,generation_logic,availability
+base_unit_price_sim,float64,tiền/đơn vị tương đương,"[10,25]","Uniform(10,25) cấp Store; seed theo Store; không dùng Sales",Scenario constant; known
+discount_depth_sim,float64,tỷ lệ,"{0,0.10,0.12,...,0.20}",Nếu Promo hoặc Promo2Active: 0.10+0.02*(Store mod 6); ngoài ra 0,Known only if future promotion calendar is known
+avg_unit_price_sim,float64,tiền/đơn vị tương đương,">0; khoảng [7.84,25.5]",base_price*(1+0.02*sin(2*pi*day_of_year/365.25))*(1-discount),Advertised price scenario; known
+lead_time_days_sim,int64,ngày lịch,"{2,...,7}","Uniform integer theo Store, cố định cho scenario; không giả vờ là lead time thực",Scenario known at order
+initial_stock_units_sim,float64,đơn vị tương đương,"[1500,2500]","Uniform integer theo Store, độc lập Sales; bắt đầu ngày đầu panel",Scenario initialization
+perishable_flag_sim,int64,boolean,"{0,1}",Bernoulli(0.35) cấp Store/pool hàng tương đương,Scenario constant
+shelf_life_days_sim,float64,ngày,"{14,...,30} hoặc NaN",Uniform integer nếu perishable=1; NaN nghĩa không áp dụng nếu =0,Scenario constant; not product-specific real shelf life
+weather_sensitivity_sim,float64,hệ số,"[0,0.3]","Uniform(0,0.3) cấp Store, không ước lượng từ thời tiết thực",Scenario only; excluded from predictors
+temperature_sim,float64,°C,Real; noise không chặn,"10+10*cos(2*pi*(day_of_year-200)/365.25)+Normal(0,2)",Not known future weather; excluded from predictors
+demand_units_proxy,float64,đơn vị tương đương,>=0 hoặc NaN,Sales/avg_unit_price_sim; không làm tròn để tránh sai lệch quy đổi,Observed after day; excluded from predictors
+stock_carry_units_sim,float64,đơn vị tương đương,>=0,Tồn cuối ngày trước; ngày đầu dùng initial stock,Inventory state
+received_units_sim,float64,đơn vị tương đương,>=0,"Đơn đã đặt đến hạn nhận, lead time tính theo ngày lịch",Inventory arrival
+expired_units_sim,float64,đơn vị tương đương,>=0,Hủy lô có expiry <= ngày hiện tại trước phục vụ; theo dõi FEFO,Simulated spoilage
+stock_on_hand_units_sim,float64,đơn vị tương đương,>=0,Carry+received-expired; tồn đầu ngày sau cập nhật hàng về/hủy,Inventory state; excluded from Sales predictors
+stock_end_units_sim,float64,đơn vị tương đương,>=0,Stock on hand-served; cân bằng tồn kho từng ngày,End of day; excluded from predictors
+on_order_units_sim,float64,đơn vị tương đương,>=0,"Tổng đơn chưa nhận, có gồm đơn đặt đầu ngày hiện tại",Inventory position
+order_qty_units_sim,float64,đơn vị tương đương,>=0,"Review mỗi 7 ngày: max(0,1.2*trailing_mean*(lead+7)-stock-on_order_before)",Uses only prior observed demand; not optimized model recommendation
+served_units_sim,float64,đơn vị tương đương,>=0 hoặc NaN,"min(demand proxy, stock on hand); FEFO",Simulated outcome; excluded from predictors
+lost_sales_units_sim,float64,đơn vị tương đương,>=0 hoặc NaN,"max(demand proxy-stock on hand,0); proxy treated as scenario demand",Simulated outcome; not real Rossmann lost demand
+stockout_flag_sim,float64,boolean,"{0,1} hoặc NaN",1 nếu lost_sales_units_sim > 1e-8,Simulated label; excluded from predictors
+review_day_sim,int64,boolean,"{0,1}",Số ngày từ đầu panel mod 7 = 0,Scenario calendar
+expected_daily_units_sim,float64,đơn vị tương đương/ngày,>=0,Mean tối đa 28 demand proxy đã quan sát trước ngày hiện tại; fallback 100,Prior history only

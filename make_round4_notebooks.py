@@ -124,7 +124,7 @@ At penalty 3, Q90 costs less than Q95 on validation. With persistent delays the 
     """## Verify rolling windows against saved alerts
 At each target date include only the latest 14 days of arrived labels. Compare a second non-overlapping window 14 days earlier. Recalculate every metric and flag for 30 stores and the network.""",
     """from src.validation import monitor
-h=read('holdout_predictions',parse_dates=['TargetDate'])
+h=read('holdout_predictions',parse_dates=['OriginDate','TargetDate'])
 saved=read('holdout_monitoring',dtype={'Store':str},parse_dates=['TargetDate'])
 reference=(saved.groupby('Store').threshold_pct.first()/1.25).to_dict()
 replay=monitor(h,reference)
@@ -133,6 +133,23 @@ print(len(replay),'checked rows')
 display(read('v4_incidents'))
 s=replay.loc[replay.Store=='1088'].set_index('TargetDate')
 draw(s[['WAPE_pct','threshold_pct']],'Store 1088 (%)','line')""",
+    """## Store and category diagnostic in equivalent units
+Allocate observed and predicted revenue with identical scenario shares and prices. This lets us follow simulated unit errors for each store and category. MAPE cancels the common factor. It cannot validate category mix without observed product labels.""",
+    """keys=['Store','OriginDate','TargetDate']
+lines=read('v4_lines',parse_dates=keys[1:])
+joined=lines.merge(h[keys+['Sales']],on=keys,validate='m:1')
+assert len(joined)==2520
+joined['actual_units_sim']=joined.Sales*joined.share_sim/joined.avg_unit_price_sim
+joined['ae']=(joined.units-joined.actual_units_sim).abs()
+joined['ape']=100*joined.ae/joined.actual_units_sim.where(joined.actual_units_sim>0)
+by=joined.sort_values('TargetDate').set_index('TargetDate').groupby(['Store','category'])
+rolling=by[['ae','ape']].rolling(14,min_periods=1).mean().reset_index()
+rolling=rolling.loc[rolling.TargetDate>=saved.TargetDate.min()].rename(columns={'ae':'MAE_units','ape':'MAPE_pct'})
+assert len(rolling)==2*30*29
+check=rolling.merge(saved.loc[saved.Store!='all'].assign(Store=lambda x:x.Store.astype(int)),on=['Store','TargetDate'])
+np.testing.assert_allclose(check.MAPE_pct_x,check.MAPE_pct_y,atol=1e-8)
+display(rolling.loc[rolling.TargetDate==rolling.TargetDate.max()].nlargest(6,'MAE_units'))
+draw(rolling.query('Store==1088').pivot(index='TargetDate',columns='category',values='MAE_units'),'Store 1088 • simulated unit MAE','line')""",
     """## Inject a forecast fault into a copy
 Double every positive actual as a synthetic faulty forecast for one store. Two consecutive blocks must trigger investigation by day 28. Keep the original table unchanged.""",
     """bad=h.copy()

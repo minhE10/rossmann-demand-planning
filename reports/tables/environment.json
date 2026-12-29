@@ -1,0 +1,27 @@
+{
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "library_versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.3",
+    "matplotlib": "3.10.8",
+    "statsmodels": "0.14.6",
+    "scikit-learn": "1.8.0",
+    "pyarrow": "24.0.0",
+    "nbformat": "5.10.4",
+    "nbclient": "0.10.4",
+    "ipykernel": "7.2.0",
+    "joblib": "1.5.3",
+    "mistune": "3.2.0"
+  },
+  "seed": 20261008,
+  "client_date": "2026-10-08",
+  "source_sha256": {
+    "src\\__init__.py": "e50cf2ee48e5487bd573edfffa8edbf31551bf513ea790dc14a980ff690897ea",
+    "src\\common.py": "c992ab6733915947ecca4e6daac32591e82c225603993df2731516dd65222f44",
+    "src\\data_cleaning.py": "49c933abad079cc5ad454c923a8dd12841527f2282c6fbe9d62f3ca35c537ec4",
+    "src\\data_quality.py": "24b9dae68fca60c82b9fe75e77f210795017dfdf2ecadd5691c22244c84a1d41",
+    "src\\data_transformation.py": "f611dc5070675e2387e7771a6cdfaaba8b890cfb05a9fec3d9f46f8ce92f4e92",
+    "src\\eda.py": "e2ac0700b9ca58ff4b83f380c65597c01f401c7d9b518bf2d31d310448936d4e",
+    "src\\synthetic.py": "fd941e7da3d2a5861fb0514d6c87c2eaba77813d4e2bebc8c7f102c49618bd70"
+  }
+}

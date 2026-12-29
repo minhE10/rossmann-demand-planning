@@ -1,0 +1,12 @@
+﻿Id,Store,Date,Open_imputed,source,support_rows,empirical_majority_fraction
+480,622,2015-09-17,1,train_store_weekday_holiday_mode,116,1.0
+1336,622,2015-09-16,1,train_store_weekday_holiday_mode,120,1.0
+2192,622,2015-09-15,1,train_store_weekday_holiday_mode,122,1.0
+3048,622,2015-09-14,1,train_store_weekday_holiday_mode,117,1.0
+4760,622,2015-09-12,1,train_store_weekday_holiday_mode,122,1.0
+5616,622,2015-09-11,1,train_store_weekday_holiday_mode,117,1.0
+6472,622,2015-09-10,1,train_store_weekday_holiday_mode,116,1.0
+7328,622,2015-09-09,1,train_store_weekday_holiday_mode,120,1.0
+8184,622,2015-09-08,1,train_store_weekday_holiday_mode,122,1.0
+9040,622,2015-09-07,1,train_store_weekday_holiday_mode,117,1.0
+10752,622,2015-09-05,1,train_store_weekday_holiday_mode,122,1.0

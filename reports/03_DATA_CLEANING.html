@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>03_DATA_CLEANING</title><style>body{font-family:Segoe UI,Arial,sans-serif;max-width:1100px;margin:35px auto;padding:0 24px;line-height:1.6;color:#15293b}h1,h2{color:#184f70}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #cbd5e1;padding:7px;text-align:left}th{background:#edf4f8}img{max-width:100%}pre{background:#f1f5f9;padding:12px;overflow:auto}code{font-family:Consolas,monospace;font-size:.9em}@media print{body{max-width:none;margin:0}h2{break-after:avoid}img,tr{break-inside:avoid}}</style></head><body><h1>Task 3 — Data Cleaning</h1>
+<p>Date: 08/10/2026 (DD/MM/YYYY). Code: <code>src/data_cleaning.py</code>; notebook: <code>notebooks/03_data_cleaning.ipynb</code>.</p>
+<h2>Objective and principles</h2>
+<p>Prepare consistent data for time-series analysis while preserving observed Sales labels. Raw ZIP/CSV files remain unchanged. The pipeline stops on conflicting duplicate keys, negative labels, invalid dates, or invalid foreign keys rather than choosing values without evidence.</p>
+<h2>Before-and-after evidence</h2>
+<table>
+<thead>
+<tr>
+  <th>item</th>
+  <th>before</th>
+  <th>after</th>
+  <th>decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>train rows</td>
+  <td>1017209</td>
+  <td>1017209</td>
+  <td>Retain closed days and outliers</td>
+</tr>
+<tr>
+  <td>train missing Sales</td>
+  <td>0</td>
+  <td>0</td>
+  <td>Do not impute labels</td>
+</tr>
+<tr>
+  <td>store missing CompetitionDistance</td>
+  <td>3</td>
+  <td>0</td>
+  <td>Median by StoreType with missing indicator</td>
+</tr>
+<tr>
+  <td>test missing Open</td>
+  <td>11</td>
+  <td>0</td>
+  <td>Training Store–weekday–holiday mode with provenance</td>
+</tr>
+<tr>
+  <td>train open with zero Sales</td>
+  <td>54</td>
+  <td>54</td>
+  <td>Retain and flag for review</td>
+</tr>
+<tr>
+  <td>prototype rows</td>
+  <td>28260</td>
+  <td>28260</td>
+  <td>Reindex calendar; do not invent labels for missing dates</td>
+</tr>
+</tbody>
+</table>
+<p>All <strong>1,017,209</strong> Sales labels are matched by Store–Date and preserved exactly. Closed-day zeros remain in the data, and promotional spikes are not clipped solely because turnover is high.</p>
+<h2>Cleaning decisions</h2>
+<ul>
+<li>Parse Date and normalize StateHoliday to strings 0/a/b/c. Recompute DayOfWeek from Date and retain DayOfWeekOriginal.</li>
+<li>Remove exact duplicates only; check conflicting keys and many-to-one joins. The current data requires no duplicate removal.</li>
+<li>Impute 3 CompetitionDistance values using StoreType medians from metadata for training-period stores, with global median <strong>2,325.0</strong> as fallback. Retain CompetitionDistanceMissing to distinguish imputed values.</li>
+<li>Keep unknown competitor opening dates and non-applicable Promo2 schedules when Promo2=0. Add CompetitionOpeningUnknown, Promo2NotApplicable, and Promo2ScheduleUnknown; do not invent event dates.</li>
+<li>Retain 54 open-day zero-sales rows with OpenZeroSalesWarning. They are not confirmed stockouts, and the warning is excluded from same-day predictors.</li>
+<li>Impute 11 test Open values using the Store–weekday–StateHoliday mode through 2015-05-08, falling back to Store–weekday and then the global mode. Record provenance, supporting rows, and the empirical majority fraction; this fraction is not a calibrated probability.</li>
+</ul>
+<table>
+<thead>
+<tr>
+  <th>Id</th>
+  <th>Store</th>
+  <th>Date</th>
+  <th>Open_imputed</th>
+  <th>source</th>
+  <th>support_rows</th>
+  <th>empirical_majority_fraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>480</td>
+  <td>622</td>
+  <td>2015-09-17 00:00:00</td>
+  <td>1</td>
+  <td>train_store_weekday_holiday_mode</td>
+  <td>116</td>
+  <td>1.000</td>
+</tr>
+<tr>
+  <td>1336</td>
+  <td>622</td>
+  <td>2015-09-16 00:00:00</td>
+  <td>1</td>
+  <td>train_store_weekday_holiday_mode</td>
+  <td>120</td>
+  <td>1.000</td>
+</tr>
+<tr>
+  <td>2192</td>
+  <td>622</td>
+  <td>2015-09-15 00:00:00</td>
+  <td>1</td>
+  <td>train_store_weekday_holiday_mode</td>
+  <td>122</td>
+  <td>1.000</td>
+</tr>
+<tr>
+  <td>3048</td>
+  <td>622</td>
+  <td>2015-09-14 00:00:00</td>
+  <td>1</td>
+  <td>train_store_weekday_holiday_mode</td>
+  <td>117</td>
+  <td>1.000</td>
+</tr>
+<tr>
+  <td>4760</td>
+  <td>622</td>
+  <td>2015-09-12 00:00:00</td>
+  <td>1</td>
+  <td>train_store_weekday_holiday_mode</td>
+  <td>122</td>
+  <td>1.000</td>
+</tr>
+<tr>
+  <td>5616</td>
+  <td>622</td>
+  <td>2015-09-11 00:00:00</td>
+  <td>1</td>
+  <td>train_store_weekday_holiday_mode</td>
+  <td>117</td>
+  <td>1.000</td>
+</tr>
+<tr>
+  <td>6472</td>
+  <td>622</td>
+  <td>2015-09-10 00:00:00</td>
+  <td>1</td>
+  <td>train_store_weekday_holiday_mode</td>
+  <td>116</td>
+  <td>1.000</td>
+</tr>
+<tr>
+  <td>7328</td>
+  <td>622</td>
+  <td>2015-09-09 00:00:00</td>
+  <td>1</td>
+  <td>train_store_weekday_holiday_mode</td>
+  <td>120</td>
+  <td>1.000</td>
+</tr>
+<tr>
+  <td>8184</td>
+  <td>622</td>
+  <td>2015-09-08 00:00:00</td>
+  <td>1</td>
+  <td>train_store_weekday_holiday_mode</td>
+  <td>122</td>
+  <td>1.000</td>
+</tr>
+<tr>
+  <td>9040</td>
+  <td>622</td>
+  <td>2015-09-07 00:00:00</td>
+  <td>1</td>
+  <td>train_store_weekday_holiday_mode</td>
+  <td>117</td>
+  <td>1.000</td>
+</tr>
+<tr>
+  <td>10752</td>
+  <td>622</td>
+  <td>2015-09-05 00:00:00</td>
+  <td>1</td>
+  <td>train_store_weekday_holiday_mode</td>
+  <td>122</td>
+  <td>1.000</td>
+</tr>
+</tbody>
+</table>
+<h2>Calendar and prototype</h2>
+<p>Select 30 stores with complete training coverage using seeded stratified sampling. The full-calendar prototype contains <strong>28,260</strong> rows, including <strong>0</strong> added rows for missing dates. Unobserved Sales/Open/Promo are not set to zero; TargetAvailable=False and IsObserved=False identify unobserved records. Subsequent lags use calendar days, not offsets across missing rows.</p>
+<p>Full-train gaps remain documented in the coverage report without fabricated labels. The 30-store prototype is the scope for synthetic generation and transformation in this assignment.</p>
+<h2>Validation and outputs</h2>
+<ul>
+<li>Compare Sales before/after using DataFrame.equals on sorted keys.</li>
+<li>Verify that joins preserve row counts and match every store to metadata.</li>
+<li><code>data/processed/train_clean.parquet</code>: full train, metadata, and quality flags.</li>
+<li><code>data/processed/kaggle_test_clean.parquet</code>: normalized test data with imputed Open.</li>
+<li><code>data/processed/store_clean.parquet</code>: metadata and indicators.</li>
+<li><code>data/processed/prototype_clean.parquet</code>: full-calendar panel of 30 stores.</li>
+<li>Before/after tables, imputation audit, and summary in <code>reports/tables/cleaning_*</code>.</li>
+</ul>
+<p>Rossmann provides no actual inventory or stockout records. Cleaning therefore does not infer lost demand from Sales=0. These limitations are retained in the data dictionary and transformation report.</p>
+</body></html>

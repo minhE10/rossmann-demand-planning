@@ -1,0 +1,10 @@
+{
+  "prototype_rows": 28260,
+  "direct_supervised_rows": 367080,
+  "encoded_features": 75,
+  "checks_passed": 18,
+  "checks_total": 18,
+  "seed": 20261008,
+  "synthetic_columns": 22,
+  "horizon": 14
+}

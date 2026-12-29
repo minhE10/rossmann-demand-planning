@@ -1,0 +1,26 @@
+﻿check,violations,interpretation,severity
+train_duplicate_key,0,Store-Date must be unique; conflicting labels require investigation,error_if_present
+train_unknown_store,0,Foreign key must match store.csv,error_if_present
+train_invalid_date,0,Dates must be parseable,error_if_present
+train_weekday_mismatch,0,Monday=1,error_if_present
+train_Open_invalid,0,Only 0/1 allowed; missing values reported separately,error_if_present
+train_Promo_invalid,0,Only 0/1 allowed; missing values reported separately,error_if_present
+train_SchoolHoliday_invalid,0,Only 0/1 allowed; missing values reported separately,error_if_present
+train_StateHoliday_invalid,0,"0/holiday a,b,c",error_if_present
+test_duplicate_key,0,Store-Date must be unique; conflicting labels require investigation,error_if_present
+test_unknown_store,0,Foreign key must match store.csv,error_if_present
+test_invalid_date,0,Dates must be parseable,error_if_present
+test_weekday_mismatch,0,Monday=1,error_if_present
+test_Open_invalid,0,Only 0/1 allowed; missing values reported separately,error_if_present
+test_Promo_invalid,0,Only 0/1 allowed; missing values reported separately,error_if_present
+test_SchoolHoliday_invalid,0,Only 0/1 allowed; missing values reported separately,error_if_present
+test_StateHoliday_invalid,0,"0/holiday a,b,c",error_if_present
+store_duplicate_key,0,Store must be unique,error_if_present
+negative_sales,0,Invalid for the current forecasting task,error_if_present
+negative_customers,0,Invalid negative count,error_if_present
+closed_positive_sales,0,Inconsistency requiring investigation,warning
+open_zero_sales,54,"Warning, not a confirmed stockout; do not automatically delete",warning
+negative_competition_distance,0,Invalid negative distance,error_if_present
+store_type_invalid,0,a/b/c/d,error_if_present
+assortment_invalid,0,a/b/c,error_if_present
+promo2_invalid,0,0/1,error_if_present

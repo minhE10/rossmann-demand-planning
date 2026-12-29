@@ -1,0 +1,13 @@
+{
+  "training_rows": 923549,
+  "prototype_rows": 25740,
+  "selected_stores": 30,
+  "representative_store": 856,
+  "training_end": "2015-05-08",
+  "sales_customers_open_correlation": 0.8263307815142252,
+  "promo_mean_association_pct": 38.90315503652084,
+  "acf_lag_7": 0.583144301684907,
+  "acf_lag_14": 0.7426348223969053,
+  "anomaly_candidates": 6326,
+  "closed_day_fraction": 0.1699011097407934
+}

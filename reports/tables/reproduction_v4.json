@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-29",
+  "training_source": "333b766",
+  "demo": "bc3dd01",
+  "tables": {
+    "holdout_inventory.csv": {
+      "identical": true,
+      "sha256_lf": "9adad081a9f0cbbc4eab5015a7d7aa5aafa9a3905ee9c523b737a8b0556503e3"
+    },
+    "holdout_metrics.csv": {
+      "identical": true,
+      "sha256_lf": "7080466b6a45271e024895f138b8a33b4d795002edd5463c569e65937f6915cb"
+    },
+    "holdout_monitoring.csv": {
+      "identical": true,
+      "sha256_lf": "91c459012d599444661c7288b6e6ddb6b015956937e9c0202f8070c2f5b037e4"
+    },
+    "holdout_predictions.csv": {
+      "identical": true,
+      "sha256_lf": "1e6a04f4c450f829a0aea89b5ae6e328abfc029e7475e5f5e3041a7346fe24a9"
+    },
+    "holdout_reviews.csv": {
+      "identical": true,
+      "sha256_lf": "dceac5fae4fdf93e6fc9bd33e25083b9f71612deffa39991f2f65f37a4c6698b"
+    },
+    "holdout_segments.csv": {
+      "identical": true,
+      "sha256_lf": "cbea40f49e1aa4ecc1167c05bb0bc48833493ed6e5df598594f46803ef69824e"
+    },
+    "round2_metrics.csv": {
+      "identical": true,
+      "sha256_lf": "e2aff1924f40c363986d9eb8a4f842df7b4cb814683da339db408093741731c7"
+    },
+    "v4_cards.csv": {
+      "identical": true,
+      "sha256_lf": "6d7d2158ae508c5c23bcd1afe269cd10d72439e988fdf70095b7a25d1b48c1b4"
+    },
+    "v4_challenge.csv": {
+      "identical": true,
+      "sha256_lf": "d55213725f67426ef02d357ceac05f22a77bb6424eba912bff008841ed788294"
+    },
+    "v4_costs.csv": {
+      "identical": true,
+      "sha256_lf": "a07d18b8190576236aa51ce7ad885dfb298fd98be583aec8fbb923f66cbac07c"
+    },
+    "v4_drift.csv": {
+      "identical": true,
+      "sha256_lf": "234479fae546dc98418c051f5d4113da0e3c2f95ce7275847bbea97bcbb7f4f6"
+    },
+    "v4_history.csv": {
+      "identical": true,
+      "sha256_lf": "27dea0d11c5814cb3408e3aff0915f4e56af5d615aae8418af66947ad194dc00"
+    },
+    "v4_incidents.csv": {
+      "identical": true,
+      "sha256_lf": "ffcfe89496c4db877a1ba344ef0b0c556c6547701c43b42ab4b22685b2258789"
+    },
+    "v4_intervals.csv": {
+      "identical": true,
+      "sha256_lf": "e5c47020ce42eebc141c448ed332033ba978b9b9929df6538ec2b816063e4f81"
+    },
+    "v4_lines.csv": {
+      "identical": true,
+      "sha256_lf": "1b0755cd50791c4c5c0aafd3c4ce2de1d8da79c37376afdb4ed3f235a647f652"
+    },
+    "v4_store.csv": {
+      "identical": true,
+      "sha256_lf": "c810c35ae34c8792db20d9ed34aaaf70196116cc9343ff36ef03b205b6191ca8"
+    }
+  },
+  "notebooks": {
+    "01_eda.ipynb": 15,
+    "02_data_quality.ipynb": 9,
+    "03_data_cleaning.ipynb": 7,
+    "04_data_transformation.ipynb": 12,
+    "05_model_development.ipynb": 3,
+    "06_model_evaluation.ipynb": 3,
+    "07_inventory.ipynb": 3,
+    "08_monitoring.ipynb": 5
+  }
+}

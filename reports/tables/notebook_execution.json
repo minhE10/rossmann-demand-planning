@@ -1,0 +1,29 @@
+{
+  "notebooks": [
+    {
+      "notebook": "01_eda.ipynb",
+      "executed": true,
+      "error_outputs": 0,
+      "executed_code_cells": 15
+    },
+    {
+      "notebook": "02_data_quality.ipynb",
+      "executed": true,
+      "error_outputs": 0,
+      "executed_code_cells": 9
+    },
+    {
+      "notebook": "03_data_cleaning.ipynb",
+      "executed": true,
+      "error_outputs": 0,
+      "executed_code_cells": 7
+    },
+    {
+      "notebook": "04_data_transformation.ipynb",
+      "executed": true,
+      "error_outputs": 0,
+      "executed_code_cells": 12
+    }
+  ],
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]"
+}

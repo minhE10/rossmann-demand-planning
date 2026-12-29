@@ -1,0 +1,19 @@
+﻿check,passed,detail
+synthetic_dictionary_complete,True,"Every synthetic column has type, unit, range and generation logic"
+sales_preserved_in_prototype,True,No synthetic modification of Rossmann Sales
+positive_prices,True,Price cannot be zero/negative
+lead_time_range,True,2-7 calendar days
+discount_range,True,0-25% scenario cap
+nonnegative_inventory,True,All simulated quantities nonnegative
+inventory_mass_balance,True,"Carry + receipts - expiry - served = end stock, every observed day"
+demand_decomposition,True,Served + lost scenario demand = demand proxy
+chronological_target_partitions,True,Train/validation/holdout target date ranges disjoint
+complete_14_day_windows,True,Every origin has 14 targets; partial windows excluded
+feature_allowlist,True,Same-day outcomes are not predictors
+future_perturbation_invariance,True,"Add 1,000,000 to Sales after 2015-05-08: prior history/inventory unchanged"
+prefix_invariance,True,Truncate future records: all earlier synthetic states identical
+synthetic_reproducible,True,Repeat same seed and inputs: identical outputs
+lag_source_date_0,True,Independent keyed lookup; source date <= origin < target date
+lag_source_date_7,True,Independent keyed lookup; source date <= origin < target date
+lag_source_date_14,True,Independent keyed lookup; source date <= origin < target date
+lag_source_date_28,True,Independent keyed lookup; source date <= origin < target date

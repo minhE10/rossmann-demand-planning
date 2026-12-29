@@ -1,0 +1,17 @@
+{
+  "clean_train_rows": 1017209,
+  "clean_test_rows": 41088,
+  "prototype_rows": 28260,
+  "prototype_added_calendar_rows": 0,
+  "distance_imputed_stores": 3,
+  "test_open_imputed": 11,
+  "sales_preserved_exactly": true,
+  "global_distance_median": 2325.0,
+  "type_distance_medians": {
+    "a": 1790.0,
+    "b": 900.0,
+    "c": 1660.0,
+    "d": 5040.0
+  },
+  "fit_reference_end": "2015-05-08"
+}

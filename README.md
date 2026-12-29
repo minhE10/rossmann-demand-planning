@@ -1,52 +1,95 @@
-# Rossmann • Forecast and supply demo V4
+# Rossmann Capstone — Dự báo và đặt hàng
 
-The [submission branch](https://github.com/minhE10/rossmann-demand-planning/tree/submission) contains the training and evaluation source, notebooks, dictionary and report. This main branch serves the Docker deployment.
+**Vòng 4 · 29/12/2026** · [Kết quả và hướng dẫn chạy lại](reports/09_ROUND4.md) · [PDF 22 trang](reports/Rossmann_V4.pdf) · [19 slide](reports/Rossmann_V4.pptx) · [Từ điển](reports/DATA_DICTIONARY_V4.md) · [Kịch bản bảo vệ](reports/DEFENSE.md)
 
-V4 adds a network overview with ABC–XYZ segmentation, 14 daily allocations per category, Q90 category orders, cost sensitivity, ROI scenarios and rolling monitoring. Try the [fresh category at store 69](https://rossmann-supply-api.onrender.com/planning?store=69&origin=2015-06-19&category=fresh) or [all stores](https://rossmann-supply-api.onrender.com/planning?origin=2015-06-19&category=shelf). Revenue is allocated by scenario shares. There are no observed SKU quantities. The historical simulation does not submit orders or automatically retrain a live model.
+Nhánh [submission](https://github.com/minhE10/rossmann-demand-planning/tree/submission) cung cấp mã huấn luyện, tám [notebook](notebooks), kết quả và tài liệu. Nhánh [main](https://github.com/minhE10/rossmann-demand-planning/tree/main) phục vụ demo trên Render. [Chạy demo tại máy](DEMO.md) với ROSSMANN_FINAL=1. Xem [giám sát](notebooks/08_monitoring.ipynb) và [đơn fresh cửa hàng 69](https://rossmann-supply-api.onrender.com/planning?store=69&origin=2015-06-19&category=fresh).
 
-**Live demo** · [Streamlit](https://rossmann-supply-dashboard.onrender.com) · [Swagger UI](https://rossmann-supply-api.onrender.com/docs) · [14-day forecast](https://rossmann-supply-api.onrender.com/forecast?store=69&origin=2015-06-19&days=14) · [24 replenishment policies](https://rossmann-supply-api.onrender.com/scenarios)
+CatBoost đạt WAPE 7,83% trên 30 cửa hàng trong 42 ngày holdout. Giao đúng lịch, chi phí mô phỏng 35 ngày giảm 23,53% so với mốc trung bình 28 ngày. Bản demo phát lại dữ liệu năm 2015. Hai nhóm hàng là phân bổ giả định. Mã và tài liệu có hỗ trợ AI. Cần xác nhận quy định tác giả, phạm vi giả lập, đóng góp thực tế và quyền truy cập trước khi nộp.
 
-To check both public services, run these commands from the development workspace.
+**Bản công khai đã kiểm tra trên Render** · [Dashboard](https://rossmann-supply-dashboard.onrender.com) · [Tài liệu API](https://rossmann-supply-api.onrender.com/docs) · [Ví dụ dự báo 14 ngày](https://rossmann-supply-api.onrender.com/forecast?store=69&origin=2015-06-19&days=14) · [Mô phỏng](https://rossmann-supply-api.onrender.com/scenarios)
 
-```powershell
-python check_deployment.py --api https://rossmann-supply-api.onrender.com --dashboard https://rossmann-supply-dashboard.onrender.com
-python -X utf8 check_dashboard.py https://rossmann-supply-dashboard.onrender.com
-```
+## Lịch sử các vòng và bài chuẩn bị dữ liệu
 
-[Deploy to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FminhE10%2Frossmann-demand-planning) · [Render deployment guide for private repositories](https://render.com/docs/deploy-to-render)
+**Vòng 3 • 28/12/2026** · [Kết quả và tái chạy](reports/07_ROUND3.md) · [PDF](reports/Rossmann_V3.pdf) · [Slide](reports/Rossmann_V3.pptx)
 
-Grant the Render GitHub App access to this private repository. Review the dashboard and API services in the blueprint before deployment. The deployment link opens the setup flow. It is not a running application.
+Đã chạy Monte Carlo với 24 phương án, kiểm tra chọn mô hình trên 1.115 cửa hàng và so sánh ba mạng PyTorch. Trên máy phát triển, [dashboard V3](http://127.0.0.1:8503) và [API V3](http://127.0.0.1:8002/docs) chạy tách biệt với bản cũ.
 
-The demo replays five historical Friday origins, 19 June through 17 July 2015, for the original 30 stores. It contains the trained CatBoost model, frozen features and evaluation outputs. Inventory and category numbers are simulated. Derived tables contain observed Sales. This bundle excludes the source data archive, training environment and credentials.
+**Vòng 2 • 28/12/2026.** CatBoost đạt WAPE 7,83% trên holdout của 30 cửa hàng. Đã chạy riêng LightGBM trên validation đủ 1.115 cửa hàng. [Kết quả, giả định và tái chạy](reports/06_ROUND2.md) · [Hướng dẫn demo](DEMO.md) · ZIP demo riêng (archive).
 
-The sidebar also includes a Monte Carlo explorer and a retrospective model comparison. The explorer uses a separate March–April 2015 experiment. The API exposes the same 24 policies at /scenarios?category=fresh&probability=0.15&fee=25. Choices are fresh or shelf, 0, 0.15 or 0.35 for probability, and 0, 25 or 100 points per order. Selection is based on the previous 28-day window. The API returns results for the following 28 days.
+**Vòng 1** · [Hướng dẫn chạy, thiết kế và giả định](CAPSTONE.md) · [Báo cáo](reports/05_VALIDATION.md) · [Biểu đồ](reports/figures/05_validation.png). Sau bước chuẩn bị dữ liệu, dùng `python -m src.validation` rồi `python -m pytest -q tests/test_validation.py`. Dashboard và API dùng chung mô hình, chạy độc lập ở localhost.
 
-## Run locally
+## Bài tập chuẩn bị dữ liệu
 
-From the extracted directory install dependencies once with `python -m pip install -r requirements-demo.txt`. In the original development workspace the extra packages were installed under .runtime/boost. To use that installation set `$env:PYTHONPATH=(Resolve-Path .runtime/boost).Path` in each PowerShell terminal instead.
+Phạm vi: **EDA → Data Quality Assessment → Data Cleaning → Data Transformation**. Mỗi task có Python code, notebook và tài liệu Markdown/HTML. Tài liệu tổng hợp: [reports/ASSIGNMENT_SUMMARY.md](reports/ASSIGNMENT_SUMMARY.md). Tiến độ capstone: [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md).
 
-Start the dashboard in the first terminal.
+Gói artifact: `CAPSTONE_DATA_PREPARATION.zip`, có code, notebook đã chạy, tài liệu, bảng/biểu đồ và dữ liệu processed. Không chứa bản sao raw Kaggle ZIP; khi giải nén để tái chạy, đặt `rossmann-store-sales.zip` vào project root. Dùng `python prepare_submission.py` để cập nhật gói sau khi thay đổi.
 
-```powershell
-$env:ROSSMANN_FINAL='1'
-python -m streamlit run dashboard.py --server.address=127.0.0.1 --server.port=8502 --server.headless=true --browser.gatherUsageStats=false
-```
+## Chạy project
 
-Start the API separately in the second terminal.
+Yêu cầu Python 3.11+ và file `rossmann-store-sales.zip` tại project root. Môi trường đã chạy dùng Python và phiên bản thư viện được lưu trong `reports/tables/environment.json`.
 
 ```powershell
-python -m uvicorn src.final_api:app --host 127.0.0.1 --port 8001
+python -m pip install -r requirements.txt
+python run_assignment.py
 ```
 
-Visit [dashboard](http://127.0.0.1:8502), [API docs](http://127.0.0.1:8001/docs), [example forecast](http://127.0.0.1:8001/forecast?store=69&origin=2015-06-19&days=14) and [daily SHAP explanations](http://127.0.0.1:8001/explain?store=69&origin=2015-06-19). Use /options for supported stores, dates and policies. The two processes independently load the same model. Stop each with Ctrl+C.
+Lệnh trên thực thi cả 4 notebook, lưu output và xuất tài liệu HTML có ảnh nhúng. Notebook client có thể cần Python kernel/loopback được phép trên môi trường của bạn.
 
-## Container option
-
-Build from the extracted demo directory with `docker build -t rossmann-demo .`. Run two containers from the same image. The dashboard is the default service. Set SERVICE=api to run FastAPI. PORT defaults to 8080. Probe /_stcore/health for Streamlit and /options for the API.
+Chạy code không khởi tạo notebook kernel:
 
 ```powershell
-docker run --rm -p 127.0.0.1:8502:8080 rossmann-demo
-docker run --rm -p 127.0.0.1:8001:8080 -e SERVICE=api rossmann-demo
+python run_assignment.py --code-only
 ```
 
-The Render blueprint in render.yaml specifies two Docker web services on the free plan. Keep the repository private. The public web apps are read-only and serve historical data. They do not accept credentials, write orders, or update the model. Do not add secrets to this bundle. Deployment status is recorded in the parent project.
+Chạy từng task, theo thứ tự:
+
+```powershell
+python -m src.eda
+python -m src.data_quality
+python -m src.data_cleaning
+python -m src.data_transformation
+```
+
+Sau khi chạy từng task, dùng `python run_assignment.py --export-only` để cập nhật HTML/tài liệu tổng hợp. Task 4 cần `prototype_clean.parquet` từ Task 3. Toàn bộ raw được đọc/giải nén từ ZIP có allowlist và lưu hash; không sửa nhãn nguồn.
+
+## Cấu trúc
+
+```text
+Project/
+  PROJECT_PROGRESS.md
+  README.md
+  requirements.txt
+  run_assignment.py
+  rossmann-store-sales.zip
+  src/                    # Code riêng cho mỗi task + helpers/synthetic
+  notebooks/              # 4 notebook có output khi chạy mặc định
+  data/raw/               # 4 CSV nguyên gốc, gitignored
+  data/processed/         # Cleaned, synthetic, direct-feature và model-ready Parquet
+  reports/                # 4 tài liệu task + dictionary + summary, Markdown/HTML
+    figures/              # PNG standalone
+    tables/               # CSV/json: thống kê, audits, manifests, splits, environment
+```
+
+## Dữ liệu và phạm vi
+
+- Toàn bộ 1.017.209 dòng train và 41.088 dòng test được kiểm tra/làm sạch.
+- Prototype 30 cửa hàng chọn phân tầng StoreType/Assortment bằng dữ liệu trước 09/05/2015, seed 20261008.
+- Target là **Sales (doanh số)**, cấp cửa hàng–ngày, horizon 14 ngày; lượng hàng là proxy từ giá bình quân synthetic.
+- Train target đến 08/05/2015; validation 09/05–19/06; holdout 20/06–31/07. Kaggle test không có nhãn để tính accuracy.
+- EDA doanh số chỉ dùng phần train. Quality assessment kiểm tra full schema/coverage và nhãn bất thường, không chọn model bằng holdout.
+- Không tự gán Sales=0 cho ngày thiếu; không xóa ngày đóng cửa hoặc stockout giả định; không winsorize outlier tự động.
+- Dictionary: [reports/DATA_DICTIONARY.md](reports/DATA_DICTIONARY.md). Synthetic supply-chain là scenario có giả định công khai.
+
+## Dùng output cho modeling sau này
+
+`prototype_transformed.parquet` là bảng phân tích, có Sales và history_last của cùng ngày nên **không lấy cả bảng làm X**. Dùng `direct_features.parquet` hoặc `model_train/validation/holdout.parquet` với OriginDate/TargetDate/Horizon rõ ràng.
+
+Trong model-ready files, chỉ chọn `encoded_feature_names` từ `reports/tables/feature_manifest.json` làm predictors. Các cột Store/OriginDate/TargetDate/Horizon/Sales/SalesLog1p ở đầu file là metadata/labels. Preprocessor đã fit train, lưu ở `data/processed/preprocessor.joblib`; dùng lại để transform, không fit trên validation/holdout.
+
+Features lịch sử dùng dữ liệu đến **cuối ngày origin** cho toàn bộ horizon, phù hợp direct multi-step. Các target-day Open/Promo/giá dùng giả định đã biết lịch; Customers cùng ngày, synthetic weather thực hiện ngẫu nhiên, demand proxy và tồn kho/outcome không được dùng làm predictor.
+
+## Kiểm chứng
+
+Kiểm tra bảo toàn nhãn, khóa và many-to-one join, chronological split, cửa sổ đầy đủ 14 ngày, finite encoded features, positive prices, cân bằng tồn kho và ngày nguồn của lag. Thêm can thiệp Sales tương lai, cắt bỏ tương lai và chạy lại cùng seed để phát hiện leakage/không tái lập. Kết quả: `reports/tables/validation_checks.csv` và `notebook_execution.json`.
+
+Các task dừng nếu gặp bất thường schema hoặc duplicate khóa xung đột. Đây là pipeline cho dataset đã kiểm tra, chưa phải hệ thống ingest tự động mọi biến thể dữ liệu.

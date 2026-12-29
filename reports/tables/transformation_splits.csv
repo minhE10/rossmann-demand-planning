@@ -1,0 +1,4 @@
+﻿split,rows,origins,stores,features,target_start,target_end
+train,342720,816,30,75,2013-01-30,2015-05-08
+validation,12180,29,30,75,2015-05-09,2015-06-19
+holdout,12180,29,30,75,2015-06-20,2015-07-31

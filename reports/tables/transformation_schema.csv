@@ -1,0 +1,70 @@
+﻿column,dtype,role,direct_predictor
+Store,int64,raw/cleaned/engineered,True
+Date,datetime64[ns],raw/cleaned/engineered,False
+DayOfWeek,int8,raw/cleaned/engineered,True
+Sales,int64,raw/cleaned/engineered,False
+Customers,int64,raw/cleaned/engineered,False
+Open,int64,raw/cleaned/engineered,True
+Promo,int64,raw/cleaned/engineered,True
+StateHoliday,string,raw/cleaned/engineered,True
+SchoolHoliday,int64,raw/cleaned/engineered,True
+DayOfWeekOriginal,int64,raw/cleaned/engineered,False
+IsObserved,bool,raw/cleaned/engineered,False
+OpenZeroSalesWarning,bool,raw/cleaned/engineered,False
+ClosedPositiveSalesWarning,bool,raw/cleaned/engineered,False
+TargetAvailable,bool,raw/cleaned/engineered,False
+StoreType,string,raw/cleaned/engineered,True
+Assortment,string,raw/cleaned/engineered,True
+CompetitionDistance,float64,raw/cleaned/engineered,True
+CompetitionOpenSinceMonth,float64,raw/cleaned/engineered,False
+CompetitionOpenSinceYear,float64,raw/cleaned/engineered,False
+Promo2,int64,raw/cleaned/engineered,True
+Promo2SinceWeek,float64,raw/cleaned/engineered,False
+Promo2SinceYear,float64,raw/cleaned/engineered,False
+PromoInterval,string,raw/cleaned/engineered,False
+CompetitionDistanceMissing,bool,raw/cleaned/engineered,True
+CompetitionOpeningUnknown,bool,raw/cleaned/engineered,True
+Promo2NotApplicable,bool,raw/cleaned/engineered,True
+Promo2ScheduleUnknown,bool,raw/cleaned/engineered,True
+base_unit_price_sim,float64,synthetic,False
+Promo2Active,int8,raw/cleaned/engineered,True
+discount_depth_sim,float64,synthetic,True
+avg_unit_price_sim,float64,synthetic,True
+lead_time_days_sim,int64,synthetic,False
+initial_stock_units_sim,float64,synthetic,False
+perishable_flag_sim,int64,synthetic,False
+shelf_life_days_sim,float64,synthetic,False
+weather_sensitivity_sim,float64,synthetic,False
+temperature_sim,float64,synthetic,False
+demand_units_proxy,float64,"target-derived proxy, not predictor",False
+stock_carry_units_sim,float64,synthetic,False
+received_units_sim,float64,synthetic,False
+expired_units_sim,float64,synthetic,False
+stock_on_hand_units_sim,float64,synthetic,False
+stock_end_units_sim,float64,synthetic,False
+on_order_units_sim,float64,synthetic,False
+order_qty_units_sim,float64,synthetic,False
+served_units_sim,float64,synthetic,False
+lost_sales_units_sim,float64,synthetic,False
+stockout_flag_sim,int64,synthetic,False
+review_day_sim,int64,synthetic,False
+expected_daily_units_sim,float64,synthetic,False
+Month,int32,raw/cleaned/engineered,True
+DayOfMonth,int32,raw/cleaned/engineered,True
+WeekOfYear,int16,raw/cleaned/engineered,True
+Year,int32,raw/cleaned/engineered,True
+IsWeekend,int8,raw/cleaned/engineered,True
+WeekdaySin,float64,raw/cleaned/engineered,True
+WeekdayCos,float64,raw/cleaned/engineered,True
+MonthSin,float64,raw/cleaned/engineered,True
+MonthCos,float64,raw/cleaned/engineered,True
+CompetitionOpenMonths,float64,raw/cleaned/engineered,True
+CompetitionIsOpen,int8,raw/cleaned/engineered,True
+Promo2ElapsedWeeks,float64,raw/cleaned/engineered,True
+history_last,int64,origin-side history,True
+history_lag_7,float64,origin-side history,True
+history_lag_14,float64,origin-side history,True
+history_lag_28,float64,origin-side history,True
+history_mean_7,float64,origin-side history,True
+history_mean_28,float64,origin-side history,True
+history_std_28,float64,origin-side history,True
